@@ -1,11 +1,14 @@
 export const GENRE_OPTIONS = [
+  "Rap",
+  "Hip-Hop",
   "Pop",
   "Rock",
-  "Jazz",
-  "Hip-Hop",
-  "Elektronik",
-  "Klasik",
   "Türkçe Alternatif",
+  "Elektronik",
+  "Jazz",
+  "R&B",
+  "Klasik",
+  "Akustik",
 ];
 
 export const GENRE_STYLES = {
