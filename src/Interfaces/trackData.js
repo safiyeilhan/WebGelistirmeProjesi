@@ -3,7 +3,7 @@ export const GENRE_OPTIONS = [
   "Hip-Hop",
   "Pop",
   "Rock",
-  "Türkçe Alternatif",
+  "Turkce Alternatif",
   "Elektronik",
   "Jazz",
   "R&B",
@@ -21,9 +21,17 @@ export const GENRE_STYLES = {
     "from-indigo-500/20 to-violet-500/10 text-indigo-300 border-indigo-500/30",
   Klasik:
     "from-emerald-500/20 to-teal-500/10 text-emerald-300 border-emerald-500/30",
-  "Türkçe Alternatif":
+  "Turkce Alternatif":
     "from-red-500/20 to-rose-500/10 text-red-300 border-red-500/30",
 };
+
+export function formatTrackDate(value) {
+  const date = value ? new Date(value) : new Date();
+  if (Number.isNaN(date.getTime())) {
+    return new Date().toLocaleDateString("tr-TR");
+  }
+  return date.toLocaleDateString("tr-TR");
+}
 
 export function normalizeDuration(input = "03:30") {
   const raw = String(input).trim();
@@ -66,6 +74,7 @@ export const createTrack = ({
   rating = 5,
   isFavorite = false,
   createdAt = Date.now(),
+  addedDate = new Date().toISOString(),
 }) => ({
   id,
   title,
@@ -76,6 +85,7 @@ export const createTrack = ({
   rating: Math.min(5, Math.max(1, Number(rating) || 5)),
   isFavorite: Boolean(isFavorite),
   createdAt,
+  addedDate,
 });
 
 export const INITIAL_TRACKS = [
@@ -89,17 +99,19 @@ export const INITIAL_TRACKS = [
     rating: 5,
     isFavorite: true,
     createdAt: 1730000001000,
+    addedDate: "2026-11-12T10:00:00.000Z",
   },
   {
     id: "2",
-    title: "Senden Daha Güzel",
+    title: "Senden Daha Guzel",
     artist: "Duman",
     album: "Darmaduman",
-    genre: "Türkçe Alternatif",
+    genre: "Turkce Alternatif",
     duration: "03:46",
     rating: 5,
     isFavorite: true,
     createdAt: 1730000002000,
+    addedDate: "2026-11-18T14:30:00.000Z",
   },
   {
     id: "3",
@@ -111,6 +123,7 @@ export const INITIAL_TRACKS = [
     rating: 4,
     isFavorite: false,
     createdAt: 1730000003000,
+    addedDate: "2026-11-24T09:15:00.000Z",
   },
   {
     id: "4",
@@ -122,5 +135,6 @@ export const INITIAL_TRACKS = [
     rating: 5,
     isFavorite: false,
     createdAt: 1730000004000,
+    addedDate: "2026-12-01T18:45:00.000Z",
   },
 ];

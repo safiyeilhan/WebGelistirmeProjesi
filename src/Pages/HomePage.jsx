@@ -7,6 +7,7 @@ import {
   User,
   Heart,
   Star,
+  Calendar,
   ArrowLeft,
 } from "lucide-react";
 import Navbar from "../Components/Navbar";
@@ -14,6 +15,7 @@ import TrackForm from "../Components/TrackForm";
 import TrackList from "../Components/TrackList";
 import {
   durationToSeconds,
+  formatTrackDate,
   INITIAL_TRACKS,
 } from "../Interfaces/trackData";
 
@@ -179,6 +181,14 @@ export default function HomePage() {
     return (sum / tracks.length).toFixed(2);
   }, [tracks]);
 
+  const latestAddedDateText = useMemo(() => {
+    if (tracks.length === 0) return formatTrackDate(new Date());
+    const latestTrack = [...tracks].sort(
+      (a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)
+    )[0];
+    return formatTrackDate(latestTrack.addedDate || latestTrack.createdAt);
+  }, [tracks]);
+
   return (
     <div className="relative min-h-screen bg-[#070611] text-slate-100 overflow-x-clip">
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
@@ -255,9 +265,13 @@ export default function HomePage() {
                         <Star className="w-3 h-3" />
                         Ort. {tracks.length > 0 ? `${averageRating}/5` : "-"}
                       </span>
+                      <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-200 border border-violet-400/25">
+                        <Calendar className="w-3 h-3" />
+                        Son Kayit: {latestAddedDateText}
+                      </span>
                     </div>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Arsivindeki tum sarkilar goruntuleniyor; Favorilerim ile sadece favorilerini suzebilirsin.
+                      Arsivindeki tum sarkilar ve eklenme tarihleri goruntuleniyor.
                     </p>
                   </div>
                 </div>

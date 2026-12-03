@@ -5,9 +5,10 @@ import {
   Music2,
   Star,
   Clock,
+  Calendar,
   Disc,
 } from "lucide-react";
-import { GENRE_STYLES } from "../Interfaces/trackData";
+import { formatTrackDate, GENRE_STYLES } from "../Interfaces/trackData";
 
 const DEFAULT_GENRE_STYLE =
   "from-violet-500/20 to-fuchsia-500/10 text-violet-200 border-violet-400/30";
@@ -27,10 +28,10 @@ export default function TrackList({
           <Music2 className="w-6 h-6 text-violet-300" />
         </div>
         <h3 className="text-base font-semibold text-white">
-          Gösterilecek şarkı bulunamadı
+          Gosterilecek sarki bulunamadi
         </h3>
         <p className="text-sm text-slate-400 mt-1 max-w-md mx-auto">
-          Arama kelimesini veya filtreleri değiştirebilir ya da sol panelden yeni parça ekleyebilirsin.
+          Arama kelimesini veya filtreleri degistirebilir ya da sol panelden yeni parca ekleyebilirsin.
         </p>
       </div>
     );
@@ -41,6 +42,7 @@ export default function TrackList({
       {tracks.map((track) => {
         const isEditing = editingTrackId === track.id;
         const genreBadgeClass = GENRE_STYLES[track.genre] || DEFAULT_GENRE_STYLE;
+        const displayDate = formatTrackDate(track.addedDate || track.createdAt);
 
         return (
           <article
@@ -63,7 +65,7 @@ export default function TrackList({
                   type="button"
                   onClick={() => onToggleFavorite(track.id)}
                   title={
-                    track.isFavorite ? "Favorilerden çıkar" : "Favorilere ekle"
+                    track.isFavorite ? "Favorilerden cikar" : "Favorilere ekle"
                   }
                   className={`p-2 rounded-xl border transition cursor-pointer ${
                     track.isFavorite
@@ -101,7 +103,7 @@ export default function TrackList({
                         key={starValue}
                         type="button"
                         onClick={() => onRateTrack(track.id, starValue)}
-                        title={`${starValue} yıldız ver`}
+                        title={`${starValue} yildiz ver`}
                         className="p-0.5 transition cursor-pointer"
                       >
                         <Star
@@ -121,11 +123,17 @@ export default function TrackList({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-white/10">
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-                <Clock className="w-3.5 h-3.5 text-cyan-400/70" />
-                {track.duration}
-              </span>
+            <div className="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
+              <div className="flex items-center gap-3 text-xs text-slate-400">
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-cyan-400/70" />
+                  {track.duration}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-violet-400/70" />
+                  {displayDate}
+                </span>
+              </div>
 
               <div className="flex items-center gap-2">
                 <button
@@ -134,7 +142,7 @@ export default function TrackList({
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[#090814]/80 hover:bg-violet-500/20 text-slate-200 border border-white/10 hover:border-violet-400/40 transition cursor-pointer"
                 >
                   <Pencil className="w-3.5 h-3.5 text-violet-300" />
-                  <span>Düzenle</span>
+                  <span>Duzenle</span>
                 </button>
 
                 <button

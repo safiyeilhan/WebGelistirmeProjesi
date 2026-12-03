@@ -54,6 +54,7 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
     e.preventDefault();
     if (!formData.title.trim() || !formData.artist.trim()) return;
 
+    const nowIso = new Date().toISOString();
     const preparedTrack = createTrack({
       ...formData,
       id: editingTrack ? editingTrack.id : Date.now().toString(),
@@ -62,6 +63,9 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
       album: formData.album.trim() || "Single",
       duration: normalizeDuration(formData.duration),
       createdAt: editingTrack ? editingTrack.createdAt : Date.now(),
+      addedDate: editingTrack
+        ? editingTrack.addedDate || editingTrack.createdAt || nowIso
+        : nowIso,
     });
 
     onSaveTrack(preparedTrack, Boolean(editingTrack));
@@ -82,7 +86,7 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-fuchsia-400" />
           <h2 className="text-base font-semibold text-white">
-            {editingTrack ? "Şarkıyı Güncelle" : "Yeni Şarkı Ekle"}
+            {editingTrack ? "Sarkiyi Guncelle" : "Yeni Sarki Ekle"}
           </h2>
         </div>
 
@@ -93,7 +97,7 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 transition cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
-            <span>İptal</span>
+            <span>Iptal</span>
           </button>
         )}
       </div>
@@ -101,7 +105,7 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-xs font-medium text-slate-300 mb-1.5">
-            Şarkı Adı *
+            Sarki Adi *
           </label>
           <input
             type="text"
@@ -109,14 +113,14 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
             required
             value={formData.title}
             onChange={handleChange}
-            placeholder="Örn: Bohemian Rhapsody"
+            placeholder="Orn: Bohemian Rhapsody"
             className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#090814]/85 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-400 transition"
           />
         </div>
 
         <div>
           <label className="block text-xs font-medium text-slate-300 mb-1.5">
-            Sanatçı *
+            Sanatci *
           </label>
           <input
             type="text"
@@ -124,7 +128,7 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
             required
             value={formData.artist}
             onChange={handleChange}
-            placeholder="Örn: Queen"
+            placeholder="Orn: Queen"
             className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#090814]/85 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-400 transition"
           />
         </div>
@@ -132,21 +136,21 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1.5">
-              Albüm
+              Album
             </label>
             <input
               type="text"
               name="album"
               value={formData.album}
               onChange={handleChange}
-              placeholder="Örn: A Night at the Opera"
+              placeholder="Orn: A Night at the Opera"
               className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#090814]/85 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-400 transition"
             />
           </div>
 
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1.5">
-              Tür
+              Tur
             </label>
             <select
               name="genre"
@@ -166,7 +170,7 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
           <div>
             <label className="block text-xs font-medium text-slate-300 mb-1.5">
-              Süre (mm:ss veya sn)
+              Sure (mm:ss veya sn)
             </label>
             <input
               type="text"
@@ -193,7 +197,7 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
                     onClick={() =>
                       setFormData((prev) => ({ ...prev, rating: starValue }))
                     }
-                    aria-label={`${starValue} yıldız ver`}
+                    aria-label={`${starValue} yildiz ver`}
                     className="p-0.5 transition cursor-pointer"
                   >
                     <Star
@@ -228,12 +232,12 @@ export default function TrackForm({ editingTrack, onSaveTrack, onCancelEdit }) {
           {editingTrack ? (
             <>
               <Save className="w-4 h-4" />
-              <span>Değişiklikleri Kaydet</span>
+              <span>Degisiklikleri Kaydet</span>
             </>
           ) : (
             <>
               <Plus className="w-4 h-4" />
-              <span>Arşive Ekle</span>
+              <span>Arsive Ekle</span>
             </>
           )}
         </button>
