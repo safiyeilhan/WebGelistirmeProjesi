@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Info, AlertTriangle, X } from "lucide-react";
+import {
+  CheckCircle2,
+  Info,
+  AlertTriangle,
+  X,
+  User,
+  BookmarkCheck,
+  ArrowLeft,
+} from "lucide-react";
 import Navbar from "../Components/Navbar";
 import TrackForm from "../Components/TrackForm";
 import TrackList from "../Components/TrackList";
@@ -9,20 +17,6 @@ import {
 } from "../Interfaces/trackData";
 
 const STORAGE_KEY = "tunevault_tracks_v1";
-
-function formatTotalSeconds(totalSeconds) {
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  if (hours > 0) {
-    return `${hours} sa ${minutes} dk`;
-  }
-  if (minutes > 0) {
-    return `${minutes} dk ${seconds > 0 ? `${seconds} sn` : ""}`.trim();
-  }
-  return `${seconds} sn`;
-}
 
 export default function HomePage() {
   const [tracks, setTracks] = useState(() => {
@@ -40,6 +34,7 @@ export default function HomePage() {
     return INITIAL_TRACKS;
   });
 
+  const [activeView, setActiveView] = useState("all"); // "all" | "profile"
   const [editingTrack, setEditingTrack] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("Tümü");
@@ -137,6 +132,7 @@ export default function HomePage() {
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = tracks.filter((track) => {
+      const matchesView = activeView !== "profile" || track.isFavorite;
       const matchesGenre =
         selectedGenre === "Tümü" || track.genre === selectedGenre;
       const matchesFavorite = !onlyFavorites || track.isFavorite;
@@ -147,7 +143,7 @@ export default function HomePage() {
         track.album.toLowerCase().includes(q) ||
         track.genre.toLowerCase().includes(q);
 
-      return matchesGenre && matchesFavorite && matchesQuery;
+      return matchesView && matchesGenre && matchesFavorite && matchesQuery;
     });
 
     const sorted = [...filtered];
@@ -170,7 +166,7 @@ export default function HomePage() {
     }
 
     return sorted;
-  }, [tracks, searchQuery, selectedGenre, onlyFavorites, sortBy]);
+  }, [tracks, activeView, searchQuery, selectedGenre, onlyFavorites, sortBy]);
 
   const favoriteCount = useMemo(
     () => tracks.filter((track) => track.isFavorite).length,
@@ -178,17 +174,9 @@ export default function HomePage() {
   );
 
   const averageRating = useMemo(() => {
-    if (tracks.length === 0) return "0.0";
+    if (tracks.length === 0) return "0.00";
     const sum = tracks.reduce((acc, item) => acc + Number(item.rating || 0), 0);
-    return (sum / tracks.length).toFixed(1);
-  }, [tracks]);
-
-  const totalDurationText = useMemo(() => {
-    const totalSec = tracks.reduce(
-      (acc, item) => acc + durationToSeconds(item.duration),
-      0
-    );
-    return formatTotalSeconds(totalSec);
+    return (sum / tracks.length).toFixed(2);
   }, [tracks]);
 
   return (
@@ -204,7 +192,8 @@ export default function HomePage() {
           totalCount={tracks.length}
           favoriteCount={favoriteCount}
           averageRating={averageRating}
-          totalDurationText={totalDurationText}
+          activeView={activeView}
+          onSelectView={setActiveView}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           selectedGenre={selectedGenre}
@@ -247,13 +236,47 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-8 space-y-4">
+            {activeView === "profile" && (
+              <div className="rounded-2xl bg-gradient-to-r from-violet-950/55 via-[#110f24]/95 to-fuchsia-950/40 border border-violet-400/30 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-400/35 flex items-center justify-center text-violet-200">
+                    <User className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-sm font-bold text-white">
+                        Profilim — Kaydettiklerim
+                      </h2>
+                      <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25">
+                        <BookmarkCheck className="w-3 h-3" />
+                        {favoriteCount} kayıtlı parça
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Kalp simgesiyle kaydettiğin favori şarkılar burada listelenir.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveView("all")}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Tüm Arşiv</span>
+                </button>
+              </div>
+            )}
+
             <div className="flex items-center justify-between text-xs text-slate-400 px-1">
               <span>
                 Gösterilen parça:{" "}
                 <strong className="text-slate-200">
                   {filteredAndSortedTracks.length}
                 </strong>{" "}
-                / {tracks.length}
+                /{" "}
+                {activeView === "profile" ? favoriteCount : tracks.length}
               </span>
               {editingTrack && (
                 <span className="text-violet-300 font-medium">
