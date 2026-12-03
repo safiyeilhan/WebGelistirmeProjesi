@@ -29,15 +29,15 @@ export default function HomePage() {
         }
       }
     } catch {
-      // Bozuk localStorage verisi varsa başlangıç verilerine dön
+      // Bozuk localStorage verisi varsa baslangic verilerine don
     }
     return INITIAL_TRACKS;
   });
 
-  const [activeView, setActiveView] = useState("all"); // "all" | "profile"
+  const [activeView, setActiveView] = useState("all");
   const [editingTrack, setEditingTrack] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedGenre, setSelectedGenre] = useState("Tümü");
+  const [selectedGenre, setSelectedGenre] = useState("Tumu");
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [sortBy, setSortBy] = useState("newest");
   const [toast, setToast] = useState(null);
@@ -57,7 +57,7 @@ export default function HomePage() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tracks));
     } catch {
-      // Depolama kotası aşılırsa sessizce geç
+      // Depolama kotasi asilirsa sessizce gec
     }
   }, [tracks]);
 
@@ -67,10 +67,10 @@ export default function HomePage() {
         prev.map((item) => (item.id === trackData.id ? trackData : item))
       );
       setEditingTrack(null);
-      showToast(`"${trackData.title}" güncellendi.`);
+      showToast(`"${trackData.title}" guncellendi.`);
     } else {
       setTracks((prev) => [trackData, ...prev]);
-      showToast(`"${trackData.title}" arşive eklendi.`);
+      showToast(`"${trackData.title}" arsivine eklendi.`);
     }
   };
 
@@ -91,11 +91,11 @@ export default function HomePage() {
       if (editingTrack?.id === target.id) {
         setEditingTrack(null);
       }
-      showToast(`"${target.title}" arşivden silindi.`, "info");
+      showToast(`"${target.title}" arsivden silindi.`, "info");
     } else if (confirmModal.type === "all") {
       setTracks([]);
       setEditingTrack(null);
-      showToast("Tüm arşiv temizlendi.", "info");
+      showToast("Tum arsiv temizlendi.", "info");
     }
 
     setConfirmModal(null);
@@ -117,14 +117,14 @@ export default function HomePage() {
 
   const handleResetFilters = () => {
     setSearchQuery("");
-    setSelectedGenre("Tümü");
+    setSelectedGenre("Tumu");
     setOnlyFavorites(false);
     setSortBy("newest");
   };
 
   const hasActiveFilters =
     Boolean(searchQuery.trim()) ||
-    selectedGenre !== "Tümü" ||
+    selectedGenre !== "Tumu" ||
     onlyFavorites ||
     sortBy !== "newest";
 
@@ -134,7 +134,7 @@ export default function HomePage() {
     const filtered = tracks.filter((track) => {
       const matchesView = activeView !== "profile" || track.isFavorite;
       const matchesGenre =
-        selectedGenre === "Tümü" || track.genre === selectedGenre;
+        selectedGenre === "Tumu" || track.genre === selectedGenre;
       const matchesFavorite = !onlyFavorites || track.isFavorite;
       const matchesQuery =
         !q ||
@@ -245,15 +245,15 @@ export default function HomePage() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h2 className="text-sm font-bold text-white">
-                        Profilim — Kaydettiklerim
+                        Profilim - Kaydettiklerim
                       </h2>
                       <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25">
                         <BookmarkCheck className="w-3 h-3" />
-                        {favoriteCount} kayıtlı parça
+                        {favoriteCount} kayitli parca
                       </span>
                     </div>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Kalp simgesiyle kaydettiğin favori şarkılar burada listelenir.
+                      Kalp simgesiyle kaydettigin favori sarkilar burada listelenir.
                     </p>
                   </div>
                 </div>
@@ -264,14 +264,14 @@ export default function HomePage() {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Tüm Arşiv</span>
+                  <span>Tum Arsiv</span>
                 </button>
               </div>
             )}
 
             <div className="flex items-center justify-between text-xs text-slate-400 px-1">
               <span>
-                Gösterilen parça:{" "}
+                Gosterilen parca:{" "}
                 <strong className="text-slate-200">
                   {filteredAndSortedTracks.length}
                 </strong>{" "}
@@ -280,7 +280,7 @@ export default function HomePage() {
               </span>
               {editingTrack && (
                 <span className="text-violet-300 font-medium">
-                  Düzenleniyor: {editingTrack.title}
+                  Duzenleniyor: {editingTrack.title}
                 </span>
               )}
             </div>
@@ -308,11 +308,11 @@ export default function HomePage() {
                 <div>
                   <h3 className="text-base font-semibold text-white">
                     {confirmModal.type === "all"
-                      ? "Tüm Arşivi Temizle"
-                      : "Şarkıyı Sil"}
+                      ? "Tum Arsivi Temizle"
+                      : "Sarkiyi Sil"}
                   </h3>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Bu işlem geri alınamaz.
+                    Bu islem geri alinamaz.
                   </p>
                 </div>
               </div>
@@ -328,8 +328,8 @@ export default function HomePage() {
 
             <p className="text-sm text-slate-300 leading-relaxed">
               {confirmModal.type === "all"
-                ? `Arşivdeki ${tracks.length} kaydın tamamını silmek istediğine emin misin?`
-                : `"${confirmModal.track?.title}" (${confirmModal.track?.artist}) şarkısını arşivden silmek istediğine emin misin?`}
+                ? `Arsivdeki ${tracks.length} kaydin tamamini silmek istedigine emin misin?`
+                : `"${confirmModal.track?.title}" (${confirmModal.track?.artist}) sarkisini arsivden silmek istedigine emin misin?`}
             </p>
 
             <div className="flex items-center justify-end gap-2.5 pt-2">
@@ -338,14 +338,14 @@ export default function HomePage() {
                 onClick={() => setConfirmModal(null)}
                 className="px-4 py-2 text-xs font-medium rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition cursor-pointer"
               >
-                Vazgeç
+                Vazgec
               </button>
               <button
                 type="button"
                 onClick={handleConfirmAction}
                 className="px-4 py-2 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-950/50 transition cursor-pointer"
               >
-                {confirmModal.type === "all" ? "Evet, Tümünü Sil" : "Evet, Sil"}
+                {confirmModal.type === "all" ? "Evet, Tumunu Sil" : "Evet, Sil"}
               </button>
             </div>
           </div>

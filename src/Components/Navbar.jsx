@@ -38,7 +38,7 @@ export default function Navbar({
               type="button"
               onClick={() => onSelectView("all")}
               className="p-3 rounded-2xl bg-gradient-to-br from-violet-500/25 via-fuchsia-500/15 to-cyan-400/15 text-violet-200 border border-violet-400/30 shadow-lg shadow-violet-950/50 hover:border-violet-300/60 transition cursor-pointer"
-              title="Tüm Arşive Dön"
+              title="Tum Arsiv"
             >
               <Disc3 className="w-7 h-7" />
             </button>
@@ -48,11 +48,11 @@ export default function Navbar({
                   TuneVault
                 </h1>
                 <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-400/25">
-                  Arşiv v2
+                  Arsiv v2
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                Kişisel müzik arşivi, puanlama ve kalıcı yerel depolama yönetimi
+                Kisisel muzik arsivi, puanlama ve kalici yerel depolama yonetimi
               </p>
             </div>
           </div>
@@ -72,7 +72,7 @@ export default function Navbar({
                 <div className="text-xs font-semibold text-white">
                   {totalCount}
                 </div>
-                <div className="text-[10px] text-slate-400">Parça</div>
+                <div className="text-[10px] text-slate-400">Parca</div>
               </div>
             </button>
 
@@ -128,7 +128,7 @@ export default function Navbar({
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Şarkı, sanatçı, albüm veya tür ara..."
+              placeholder="Sarki, sanatci, album veya tur ara..."
               className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-[#110f24]/90 border border-white/10 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-violet-400 transition"
             />
           </div>
@@ -138,10 +138,10 @@ export default function Navbar({
             <select
               value={selectedGenre}
               onChange={(e) => onGenreChange(e.target.value)}
-              aria-label="Tür filtresi"
+              aria-label="Tur filtresi"
               className="pl-8 pr-3 py-2 text-sm rounded-xl bg-[#110f24]/90 border border-white/10 text-slate-100 focus:outline-none focus:border-violet-400 transition cursor-pointer"
             >
-              <option value="Tümü">Tüm Türler</option>
+              <option value="Tumu">Tum Turler</option>
               {GENRE_OPTIONS.map((genre) => (
                 <option key={genre} value={genre}>
                   {genre}
@@ -155,15 +155,15 @@ export default function Navbar({
             <select
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value)}
-              aria-label="Sıralama"
+              aria-label="Siralama"
               className="pl-8 pr-3 py-2 text-sm rounded-xl bg-[#110f24]/90 border border-white/10 text-slate-100 focus:outline-none focus:border-violet-400 transition cursor-pointer"
             >
               <option value="newest">En Yeni Eklenen</option>
-              <option value="rating-desc">Puana Göre (Yüksek → Düşük)</option>
-              <option value="duration-desc">Süre (Uzun → Kısa)</option>
-              <option value="duration-asc">Süre (Kısa → Uzun)</option>
-              <option value="title-asc">Şarkı Adı (A → Z)</option>
-              <option value="artist-asc">Sanatçı Adı (A → Z)</option>
+              <option value="rating-desc">Puana Gore (Yuksek - Dusuk)</option>
+              <option value="duration-desc">Sure (Uzun - Kisa)</option>
+              <option value="duration-asc">Sure (Kisa - Uzun)</option>
+              <option value="title-asc">Sarki Adi (A - Z)</option>
+              <option value="artist-asc">Sanatci Adi (A - Z)</option>
             </select>
           </div>
 
@@ -190,7 +190,7 @@ export default function Navbar({
               onClick={onResetFilters}
               className="px-3 py-2 text-xs font-medium rounded-xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border border-violet-400/30 transition cursor-pointer"
             >
-              Filtreleri Sıfırla
+              Filtreleri Sifirla
             </button>
           )}
 
@@ -198,11 +198,11 @@ export default function Navbar({
             <button
               type="button"
               onClick={onRequestClearAll}
-              title="Tüm arşivi temizle"
+              title="Tum arsivi temizle"
               className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/25 transition cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span>Tümünü Temizle</span>
+              <span>Tumunu Temizle</span>
             </button>
           )}
         </div>
