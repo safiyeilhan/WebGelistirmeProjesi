@@ -5,7 +5,8 @@ import {
   AlertTriangle,
   X,
   User,
-  BookmarkCheck,
+  Heart,
+  Star,
   ArrowLeft,
 } from "lucide-react";
 import Navbar from "../Components/Navbar";
@@ -132,7 +133,6 @@ export default function HomePage() {
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = tracks.filter((track) => {
-      const matchesView = activeView !== "profile" || track.isFavorite;
       const matchesGenre =
         selectedGenre === "Tumu" || track.genre === selectedGenre;
       const matchesFavorite = !onlyFavorites || track.isFavorite;
@@ -143,7 +143,7 @@ export default function HomePage() {
         track.album.toLowerCase().includes(q) ||
         track.genre.toLowerCase().includes(q);
 
-      return matchesView && matchesGenre && matchesFavorite && matchesQuery;
+      return matchesGenre && matchesFavorite && matchesQuery;
     });
 
     const sorted = [...filtered];
@@ -166,7 +166,7 @@ export default function HomePage() {
     }
 
     return sorted;
-  }, [tracks, activeView, searchQuery, selectedGenre, onlyFavorites, sortBy]);
+  }, [tracks, searchQuery, selectedGenre, onlyFavorites, sortBy]);
 
   const favoriteCount = useMemo(
     () => tracks.filter((track) => track.isFavorite).length,
@@ -243,17 +243,21 @@ export default function HomePage() {
                     <User className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-sm font-bold text-white">
-                        Profilim - Kaydettiklerim
+                        Profilim - Tum Arsiv
                       </h2>
                       <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/25">
-                        <BookmarkCheck className="w-3 h-3" />
-                        {favoriteCount} kayitli parca
+                        <Heart className="w-3 h-3" />
+                        {favoriteCount} Favorilerim
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/25">
+                        <Star className="w-3 h-3" />
+                        Ort. {tracks.length > 0 ? `${averageRating}/5` : "-"}
                       </span>
                     </div>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Kalp simgesiyle kaydettigin favori sarkilar burada listelenir.
+                      Arsivindeki tum sarkilar goruntuleniyor; Favorilerim ile sadece favorilerini suzebilirsin.
                     </p>
                   </div>
                 </div>
@@ -264,7 +268,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Tum Arsiv</span>
+                  <span>Ana Gorunum</span>
                 </button>
               </div>
             )}
@@ -275,8 +279,7 @@ export default function HomePage() {
                 <strong className="text-slate-200">
                   {filteredAndSortedTracks.length}
                 </strong>{" "}
-                /{" "}
-                {activeView === "profile" ? favoriteCount : tracks.length}
+                / {tracks.length}
               </span>
               {editingTrack && (
                 <span className="text-violet-300 font-medium">
